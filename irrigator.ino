@@ -27,15 +27,14 @@ void loop () {
   DateTime now = rtc.now();                         
 
   //VERIFY TIME TO ACTIVATE
-  if (now.hour() == 7 && now.minute() < 1 && buff == 1){ 
+  if (now.hour() == 7 && now.minute() < 1){ 
     irriga();
   }
 
-  else if (now.hour() == 15 && now.minute() < 1 && buff == 1){
+  else if (now.hour() == 15 && now.minute() < 1){
     irriga();
   }
   
-  else{buff = 1;}
 
   delay(10000);
   
@@ -46,6 +45,6 @@ void irriga(){
   digitalWrite(porta_rele, HIGH);
   delay(600000);
   digitalWrite(porta_rele, LOW);
-  delay(1000);
-  buff = 0;
+  delay(4000000);
+  
 }
